@@ -70,4 +70,5 @@ Any Jupyter notebook will be stored in this folder
 To make it easier for the user to setup config files, to know what can and what must be configured, schemas should be setup up for all config options. 
 These schemas are used by common.smk to automaticly validate inputed configuration files
 
+## Add a rule to project
 
