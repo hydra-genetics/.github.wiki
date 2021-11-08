@@ -55,6 +55,48 @@ def compile_output_list(wildcards: snakemake.io.Wildcards):
 
 ```
 
+## Create config file
+Since you now have combine two modules you need to make sure that your config.yaml contains at least the required fields.
+
+```yaml
+---
+  
+ resources: "resources.yaml"
+ samples: "samples.tsv"
+ units: "units.tsv"
+
+ trimmer_software: "fastp"
+ 
+ # Required by both
+ default_container: "docker://hydragenetics/common:0.0.1"
+
+ # Required by bwa_mem
+ reference:
+   fasta: "/data/ref_genomes/hg19/bwa/BWA_0.7.10_refseq/hg19.with.mt.fasta"
+   dict: "/data/ref_genomes/hg19/bwa/BWA_0.7.10_refseq/hg19.with.mt.fasta.dict"
+   fna: "/data/ref_genomes/hg19/bwa/BWA_0.7.10_refseq/hg19.with.mt.fasta.fna"
+   amb: "/data/ref_genomes/hg19/bwa/BWA_0.7.10_refseq/hg19.with.mt.fasta.amb"
+   ann: "/data/ref_genomes/hg19/bwa/BWA_0.7.10_refseq/hg19.with.mt.fasta.ann"
+   bwt: "/data/ref_genomes/hg19/bwa/BWA_0.7.10_refseq/hg19.with.mt.fasta.bwt"
+   fai: "/data/ref_genomes/hg19/bwa/BWA_0.7.10_refseq/hg19.with.mt.fasta.fai"
+   pac: "/data/ref_genomes/hg19/bwa/BWA_0.7.10_refseq/hg19.with.mt.fasta.pac"
+   sa: "/data/ref_genomes/hg19/bwa/BWA_0.7.10_refseq/hg19.with.mt.fasta.sa"
+
+ bwa_mem:
+    container: "docker://hydragenetics/bwa_mem:0.7.17"
+
+ fastp_pe:
+   container: "docker://hydragenetics/fastp:0.20.1"
+```
+
+If any required settings are missing you will notified. If you remove the fasta entry from the config.yaml that we just created you will be meet by the following error when you try to run my pipeline.
+```bash
+WorkflowError:
+Error validating config file.
+ValidationError: 'fasta' is a required property
+```
+
+## Run the pipeline
 Running the pipeline
 ```bash
 snakemake --profile profiles/slurm --use-conda -s workflow/Snakefile
