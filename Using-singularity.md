@@ -1,0 +1,1 @@
+All module developed at hydra-genetics have singularity containers that should make it possible to execute a hydra-genetic pipeline as long as singularity is supported 
