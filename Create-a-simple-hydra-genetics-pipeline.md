@@ -70,5 +70,21 @@ Any Jupyter notebook will be stored in this folder
 To make it easier for the user to setup config files, to know what can and what must be configured, schemas should be setup up for all config options. 
 These schemas are used by common.smk to automaticly validate inputed configuration files
 
-## Add a rule to project
 
+
+## Add a rule to project/module
+```bash
+# -n rule name
+# -m module/pipeline name
+# -a Author name 
+# -o output dir, must be the folder that contains module/pipeline 
+cd simple_pipeline
+hydra-genetics create-rule -n bwa \
+    -m simple_pipeline \
+    -a "Patrik Smeds" \
+    -e patrik.smeds@mail.se -o ../
+```
+This will:
+- create a new smk file in simple_pipeline/workflow/rule/
+- create a new connd environment file in simple_pipeline/workflow/envs/
+- add a include statement in simple_pipeline/workflow/Snakefile
