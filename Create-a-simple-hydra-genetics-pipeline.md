@@ -23,5 +23,51 @@ hydra-genetics create-module -n simple_pipeline \
     -g Smeds
 ```
 This will create a new project called simple_pipeline with the following folder structure
+```bash
+├── .github # github specific configuration, as workflows, CODEOWNERS, Templates
+├── .gitignore
+├── README.md
+├── LICENSE.md
+├── .tests
+│   ├── integration
+│   └── unit
+├── images # store images that visualize the module / pipeline
+│   └── rulegraph.svg
+├── workflow
+│   ├── rules 
+|   │   ├── common.smk
+│   ├── envs
+|   │   ├── dummy.yaml
+│   ├── scripts
+|   │   ├── dummy.py
+|   │   └── test_dummy.py
+│   ├── notebooks
+│   ├── schemas
+|   │   └── config.schema.yaml
+|   │   └── resources.schema.yaml
+|   │   └── samples.schema.yaml
+|   │   └── units.schema.yaml
+|   └── Snakefile
+├── config
+│   ├── config.yaml
+│   └── samples.tsv
+│   └── resources.tsv
+│   └── units.tsv
+```
+### workflow
+Snakefile is used for:
+- importing rules and modules, and overriding input and output values for modules.
+- create  "rule all"
+#### rules
+Folder that will store all rules belonging to workflow/module. First rule created is common.smk, the rule that will be used for code (more advanced functions then lambda functions) and import of libraries. It will import and validate all config files, i.e config.yaml, resources.yaml, samples.tsv and units.tsv
+#### envs
+All rules (except common.smk) need to have a corresponding conda environment. dummy.yaml can be renamed or removed, it's only created to provide an example.
+#### scripts
+All scripts, and hopefully included units tests, used by your project will be stored in this folder.
+#### notebooks
+Any Jupyter notebook will be stored in this folder
+#### schemas
+To make it easier for the user to setup config files, to know what can and what must be configured, schemas should be setup up for all config options. 
+These schemas are used by common.smk to automaticly validate inputed configuration files
 
 
