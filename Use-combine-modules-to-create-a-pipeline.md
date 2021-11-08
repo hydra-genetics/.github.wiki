@@ -55,6 +55,11 @@ def compile_output_list(wildcards: snakemake.io.Wildcards):
 
 ```
 
+Running the pipeline
+```bash
+snakemake --profile profiles/slurm --use-conda -s workflow/Snakefile
+```
+
 ## Modify output for rule
 Modifying input or output of rules in a module is possible and could be usefully when 
 - you want to combine different modules 
@@ -97,4 +102,9 @@ use rule merge_bam from alignment as module_updated_merge_bam with:
     message:
         "merge_bam: Merge bam into map/{wildcards.sample}_{wildcards.type}.bam"
 
+```
+Running the pipeline
+```bash
+# Override expect result file without modifying common.smk
+snakemake --profile profiles/slurm --use-conda -s workflow/Snakefile  map/VAL-09_T.bam
 ```
