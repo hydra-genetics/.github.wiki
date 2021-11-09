@@ -1,1 +1,1 @@
-Welcome to the .github wiki!
+Welcome to the hydra-genetics wiki!
