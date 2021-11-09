@@ -58,7 +58,7 @@ Snakefile is used for:
 - importing rules and modules, and overriding input and output values for modules.
 - create  "rule all"
 #### rules
-Folder that will store all rules belonging to workflow/module. First rule created is common.smk, the rule that will be used for code (more advanced functions then lambda functions) and import of libraries. It will import and validate all config files, i.e config.yaml, resources.yaml, samples.tsv and units.tsv
+Folder that will store all rules belonging to workflow/module. First rule created is common.smk, the rule that will be used for code (more advanced functions than lambda functions) and import of libraries. It will import and validate all config files, i.e config.yaml, resources.yaml, samples.tsv and units.tsv
 #### envs
 All rules (except common.smk) need to have a corresponding conda environment. dummy.yaml can be renamed or removed, it's only created to provide an example.
 #### scripts
@@ -67,7 +67,7 @@ All scripts, and hopefully included units tests, used by your project will be st
 Any Jupyter notebook will be stored in this folder
 #### schemas
 To make it easier for the user to setup config files, to know what can and what must be configured, schemas should be setup up for all config options. 
-These schemas are used by common.smk to automaticly validate inputed configuration files
+These schemas are used by common.smk to automatically validate input configuration files
 
 
 
