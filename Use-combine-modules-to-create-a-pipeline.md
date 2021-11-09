@@ -1,6 +1,6 @@
 To read up on snakemake modules please visit [nakemake.readthedocs.io](https://snakemake.readthedocs.io/en/stable/snakefiles/modularization.html#modules).
 
-Start by either creating a new pipeline using [hydra-genetics create-module](https://github.com/hydra-genetics/.github/wiki/Create-a-hydra-genetics-pipeline-module-or-rule#create-project) or enter a existing project. 
+Start by either creating a new pipeline using [hydra-genetics create-module](https://github.com/hydra-genetics/.github/wiki/Create-a-hydra-genetics-pipeline-module-or-rule#create-project) or enter a existing pipeline/module. 
 
 # Combined modules to create a simple pipeline
 
@@ -124,7 +124,6 @@ include: "rules/common.smk"
 report: "report/workflow.rst"
 
 module prealignment:
-#    snakefile: "/projects/wp1/nobackup/workspace/pipeline_test/hydra_genetics/prealignment/workflow/Snakefile"
     snakefile: github("hydra-genetics/prealignment", path="workflow/Snakefile", tag="resources-settings")
     config: config
 
