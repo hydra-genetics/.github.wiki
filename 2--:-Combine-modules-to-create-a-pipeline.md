@@ -99,7 +99,11 @@ ValidationError: 'fasta' is a required property
 ## Run the pipeline
 Running the pipeline
 ```bash
-snakemake --profile profiles/slurm --use-conda -s workflow/Snakefile
+# Run our new pipeline locally
+# with conda
+snakemake -c 2 --use-conda -s workflow/Snakefile
+# with singularity
+snakemake -c 2 --use-singularirty -s workflow/Snakefile
 ```
 
 ## Modify output for rule
@@ -152,3 +156,6 @@ snakemake --profile -c 2 --use-conda -s workflow/Snakefile  map/VAL-09_T.bam
 # with singularity
 snakemake --profile  -c 2 --use-singularirty -s workflow/Snakefile  map/VAL-09_T.bam
 ```
+
+
+
