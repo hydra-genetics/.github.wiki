@@ -8,10 +8,10 @@ virtualenv -p python3.9 venv
 source venv/bin/active
 pip install hydra-genetics
 ```
-## Add a module to hydra-genetics
+## Add a module or pipeline to hydra-genetics
 ```bash
-# -n Pipeline name 
-# -d Pipeline description 
+# -n Pipeline / module name 
+# -d Pipeline / module description 
 # -a Author name 
 # -e e-mail 
 # -g git user
@@ -21,7 +21,7 @@ hydra-genetics create-module -n simple_pipeline \
     -e 'patrik.smeds@mail.se' \
     -g Smeds
 ```
-This will create a new project called simple_pipeline with the following folder structure
+This will create a new module called simple_pipeline with the following folder structure
 ```bash
 ├── .github # github specific configuration, as workflows, CODEOWNERS, Templates
 ├── .gitignore
