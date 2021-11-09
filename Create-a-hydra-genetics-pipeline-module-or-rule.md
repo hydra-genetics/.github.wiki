@@ -85,5 +85,5 @@ hydra-genetics create-rule -n bwa \
 ```
 This will:
 - create a new smk file in simple_pipeline/workflow/rule/
-- create a new connd environment file in simple_pipeline/workflow/envs/
+- create a new conda environment file in simple_pipeline/workflow/envs/
 - add a include statement in simple_pipeline/workflow/Snakefile
