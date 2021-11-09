@@ -8,9 +8,8 @@ virtualenv -p python3.9 venv
 source venv/bin/active
 pip install hydra-genetics
 ```
-## Create project
+## Add a module to hydra-genetics
 ```bash
-" hydra-genetics create-module
 # -n Pipeline name 
 # -d Pipeline description 
 # -a Author name 
