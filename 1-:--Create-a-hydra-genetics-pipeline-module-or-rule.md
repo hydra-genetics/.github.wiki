@@ -71,7 +71,7 @@ These schemas are used by common.smk to automatically validate input configurati
 
 
 
-## Add a rule to project/module
+## Add a rule to pipeline/module
 ```bash
 # -n rule name
 # -m module/pipeline name
