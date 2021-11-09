@@ -146,6 +146,9 @@ use rule merge_bam from alignment as module_updated_merge_bam with:
 ```
 Running the pipeline
 ```bash
-# Override expect result file without modifying common.smk
-snakemake --profile profiles/slurm --use-conda -s workflow/Snakefile  map/VAL-09_T.bam
+# Run our new pipeline locally
+# with conda
+snakemake --profile -c 2 --use-conda -s workflow/Snakefile  map/VAL-09_T.bam
+# with singularity
+snakemake --profile  -c 2 --use-singularirty -s workflow/Snakefile  map/VAL-09_T.bam
 ```
