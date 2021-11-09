@@ -158,4 +158,53 @@ snakemake --profile  -c 2 --use-singularirty -s workflow/Snakefile  map/VAL-09_T
 ```
 
 
+## Modify input
+Let us skip the prealignment step and start alignment without modifying our fastq-files (we use units.tsv as input). This will require us to modify input for the alignment rule since default is to look for data in prealignment/merged.
+
+
+```python
+# vim: syntax=python tabstop=4 expandtab
+# coding: utf-8
+
+__author__ = "Patrik Smeds"
+__copyright__ = "Copyright 2021, Patrik Smeds"
+__email__ = "patrik.smeds@scilifelab.uu.se"
+__license__ = "GPL-3"
+
+
+include: "rules/common.smk"
+
+report: "report/workflow.rst"
+
+
+
+module alignment:
+    snakefile: github("hydra-genetics/alignment", path="workflow/Snakefile", tag="develop")
+    config: config
+
+use rule * from alignment as module_*
+
+use rule bam_mem from alignment as module_updated_bam_mem with:
+    input:
+        ADD NEW INPUT FUNCTION
+
+use rule merge_bam from alignment as module_updated_merge_bam with:
+    output:
+        bam="map/{sample}_{type}.bam",
+    log:
+        "map/{sample}_{type}.log",
+    message:
+        "merge_bam: Merge bam into map/{wildcards.sample}_{wildcards.type}.bam"
+
+```
+Running the pipeline
+```bash
+# Run our new pipeline locally
+# with conda
+snakemake --profile -c 2 --use-conda -s workflow/Snakefile  map/VAL-09_T.bam
+# with singularity
+snakemake --profile  -c 2 --use-singularirty -s workflow/Snakefile  map/VAL-09_T.bam
+```
+
+
 
