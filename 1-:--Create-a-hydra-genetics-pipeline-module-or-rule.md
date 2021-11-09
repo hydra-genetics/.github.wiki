@@ -1,7 +1,7 @@
 # Initial setup
 
 ## Setup libraries
-Start with installing hydra-gentics tools, which will be used to create a project according to our best practices.
+Start with installing hydra-gentics tools, which will be used to create a module/pipeline according to our best practices.
 ```bash
 # Setup virtualenv
 virtualenv -p python3.9 venv
