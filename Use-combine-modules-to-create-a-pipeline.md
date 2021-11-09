@@ -56,7 +56,7 @@ def compile_output_list(wildcards: snakemake.io.Wildcards):
 ```
 
 ## Create config file
-Since you now have combine two modules you need to make sure that your config.yaml contains at least the required fields.
+Since you now have combine two modules you need to make sure that your config.yaml contains at least the required fields defined in the schemas.
 
 ```yaml
 ---
