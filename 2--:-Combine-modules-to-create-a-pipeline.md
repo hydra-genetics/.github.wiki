@@ -184,9 +184,13 @@ module alignment:
 
 use rule * from alignment as module_*
 
-use rule bam_mem from alignment as module_updated_bam_mem with:
+def fastq_files(wildcards):
+    u = get_units(units,wildcards)[0]
+    return [u.fastq1, u.fastq2]
+
+use rule bwa_mem from alignment as module_update_bwa_mem with:
     input:
-        ADD NEW INPUT FUNCTION
+        reads=lambda wildcards: fastq_files(wildcards)
 
 use rule merge_bam from alignment as module_updated_merge_bam with:
     output:
