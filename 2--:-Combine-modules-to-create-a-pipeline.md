@@ -1,4 +1,4 @@
-To read up on snakemake modules please visit [nakemake.readthedocs.io](https://snakemake.readthedocs.io/en/stable/snakefiles/modularization.html#modules).
+To read up on snakemake modules please visit [snakemake.readthedocs.io](https://snakemake.readthedocs.io/en/stable/snakefiles/modularization.html#modules).
 
 Start by either creating a new pipeline using [hydra-genetics create-module](https://github.com/hydra-genetics/.github/wiki/Create-a-hydra-genetics-pipeline-module-or-rule#create-project) or enter a existing pipeline/module. 
 
