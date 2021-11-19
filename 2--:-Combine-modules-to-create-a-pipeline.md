@@ -18,6 +18,10 @@ include: "rules/common.smk"
 
 report: "report/workflow.rst"
 
+rule all:
+    input:
+        unpack(compile_output_list),
+
 # Include module
 module prealignment:
    # Path/location of snakefile
@@ -38,9 +42,6 @@ module alignment:
 # Specify which rules that will be imported, in this case all rules
 use rule * from alignment as module_*
 
-rule all:
-    input:
-        unpack(compile_output_list),
 ```
 ## Set expected output
 
