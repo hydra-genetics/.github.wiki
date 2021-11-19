@@ -208,7 +208,7 @@ Running the pipeline
 # with conda
 snakemake --profile -c 2 --use-conda -s workflow/Snakefile  map/VAL-09_T.bam
 # with singularity
-snakemake --profile  -c 2 --use-singularirty -s workflow/Snakefile  map/VAL-09_T.bam
+snakemake --profile  -c 2 --use-singularity -s workflow/Snakefile  map/VAL-09_T.bam
 ```
 
 
