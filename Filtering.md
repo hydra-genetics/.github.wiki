@@ -1,4 +1,4 @@
-## ### The following rules are used to add filtering flags to the SNV/INDEL vcf file
+## The following rules are used to add filtering flags to the SNV/INDEL vcf file
 ### filter_vcf_on_format
 Uses bcftools filter to add soft filter of you choice. Default is to filter based on:
 1. FORMAT/DP > 100 - Read depth at least 100X
