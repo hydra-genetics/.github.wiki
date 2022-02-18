@@ -5,7 +5,7 @@ Start with installing hydra-gentics tools, which will be used to create a module
 ```bash
 # Setup virtualenv
 virtualenv -p python3.9 venv
-source venv/bin/active
+source venv/bin/activate
 pip install hydra-genetics
 ```
 ## Add a module or pipeline to hydra-genetics
